@@ -1,0 +1,400 @@
+www/index.html
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>باشگاه طوفان سیاه | Black Storm Club</title>
+  <style>
+    :root{--navy:#111114;--navy2:#242126;--red:#8f1d2c;--bg:#f4f3f3;--ink:#211d20;--muted:#777078;--line:#e8e2e4;--white:#fff;--ok:#237747}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+    button,input,select{font:inherit}button{cursor:pointer}
+    .app{display:flex;min-height:100vh}.sidebar{width:255px;background:var(--navy);color:#fff;padding:22px 14px;flex-shrink:0}
+    .brand{display:flex;align-items:center;gap:12px;padding:8px 10px 24px;border-bottom:1px solid #4b4449}.logo{width:58px;height:58px;border:1px solid var(--red);border-radius:12px;background:#fff;color:var(--red);display:grid;place-items:center;font-weight:bold;font-size:20px}
+    .brand b{display:block;font-size:17px}.brand small{color:#b7c5d2;font-size:10px;letter-spacing:1px}.nav{margin-top:20px}.nav button{width:100%;border:0;background:transparent;color:#dce5ed;text-align:right;padding:12px;border-radius:9px;margin:3px 0}.nav button.active,.nav button:hover{background:#3a2027;color:#fff}.nav span{display:inline-block;width:27px;color:#c36b78}
+    .main{flex:1;min-width:0}.top{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.top small{color:var(--muted)}
+    .content{padding:28px;max-width:1400px;margin:auto}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.head h1{font-size:23px;margin:0 0 6px}.head p{color:var(--muted);margin:0;font-size:13px}
+    .btn{background:var(--navy);color:#fff;border:0;border-radius:9px;padding:11px 16px}.btn.gold{background:var(--red);font-weight:bold}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.danger{background:#fff;color:#b3261e;border:1px solid #f0c9c6}.btn.sm{padding:7px 11px;font-size:12px}
+    .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 8px #15283d08}.metric{font-size:27px;font-weight:bold;margin:12px 0 4px}.label{font-size:12px;color:var(--muted)}.ico{color:var(--red);font-size:21px}
+    .panelgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:18px}.panel h3{margin:0 0 16px;font-size:16px}.panel{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:right;padding:13px 9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:normal;background:#fafbfd}
+    .status{padding:5px 9px;border-radius:20px;font-size:11px;background:#e7f5ed;color:var(--ok);white-space:nowrap}.status.off{background:#f1eef0;color:var(--muted)}.status.warn{background:#fff3d9;color:#946b17}
+    .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick button{background:#f7f9fb;border:1px solid var(--line);border-radius:10px;padding:14px;text-align:right;color:var(--ink)}.quick button:hover{border-color:var(--red)}.quick b{display:block;margin-bottom:5px}.quick small{color:var(--muted)}
+    .search{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;margin-bottom:12px}.page{display:none}.page.active{display:block}.row{display:flex;gap:10px;flex-wrap:wrap}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;font-size:12px;color:var(--muted)}.field input,.field select{padding:10px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:#fff}
+    .empty{padding:24px;text-align:center;color:var(--muted);font-size:13px}.modal{position:fixed;inset:0;background:#0008;display:none;place-items:center;padding:16px;z-index:50}.modal.open{display:grid}.modal-box{background:#fff;border-radius:14px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto}.modal-box h3{margin:0 0 16px}.note{font-size:11px;color:var(--muted)}
+    .lookup-box{max-width:760px;margin:auto}.lookup-row{display:flex;gap:10px}.lookup-row input{flex:1}.profile-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.profile-name{font-size:22px;font-weight:bold;margin-bottom:5px}.profile-meta{color:var(--muted);font-size:13px}.profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.profile-grid .card{padding:14px}.id-card-wrap{display:flex;justify-content:center}.id-card{width:520px;height:310px;background:linear-gradient(135deg,#111114,#30262b);color:#fff;border-radius:18px;padding:24px;display:flex;justify-content:space-between;box-shadow:0 12px 35px #0002}.id-card-main{display:flex;flex-direction:column;justify-content:space-between}.id-card-brand{color:#d7c2c6;font-size:12px}.id-card-name{font-size:25px;font-weight:bold}.id-card-role{color:#d7c2c6;margin-top:5px}.id-card-code{font-size:16px;letter-spacing:2px}.id-card-qr{width:150px;height:150px;background:#fff;padding:8px;border-radius:10px}.id-card-qr img,.id-card-qr canvas{width:134px!important;height:134px!important}.print-actions{display:flex;justify-content:center;margin-top:16px}
+    .field textarea,.field input,.field select{width:100%}.field textarea{min-height:72px;padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit;color:var(--ink);resize:vertical}.info-box{background:#faf8f8;border-right:3px solid var(--red);padding:12px;border-radius:8px;margin-bottom:10px}.tag-list{display:flex;flex-wrap:wrap;gap:7px}.tag{padding:5px 9px;border-radius:20px;background:#f1eef0;font-size:11px}.tag.good{background:#e7f5ed;color:var(--ok)}.tag.bad{background:#fdebec;color:#b3261e}
+    @media(max-width:900px){.sidebar{width:210px}.cards{grid-template-columns:repeat(2,1fr)}.panelgrid{grid-template-columns:1fr}.profile-grid{grid-template-columns:1fr}}@media(max-width:620px){.app{display:block}.sidebar{width:100%;padding:12px}.brand{padding-bottom:12px}.nav{display:flex;overflow:auto;gap:4px;margin-top:10px}.nav button{white-space:nowrap;width:auto;padding:9px}.top{height:auto;min-height:64px;padding:10px 15px}.content{padding:18px 13px}.head{align-items:flex-start}.cards{gap:9px}.card{padding:13px}.metric{font-size:22px}.grid2{grid-template-columns:1fr}.lookup-row{flex-direction:column}.id-card{width:100%;height:auto;min-height:310px}.profile-head{flex-direction:column}}
+    .print-report{display:none}.auth-actions{display:flex;gap:8px;align-items:center}.public-note{max-width:760px;margin:12px auto;color:var(--muted);font-size:12px}
+    body.public-mode .nav button:not([data-page="lookup"]),body.public-mode #reset,body.public-mode .admin-only{display:none!important}
+    body.public-mode .page:not(#lookup){display:none!important}body.admin-mode #publicNote{display:none}
+    @media print{body{background:#fff}.app,.modal{display:none!important}.print-report{display:block!important;padding:20px;color:#111}.print-report h1,.print-report h2{color:#111}.print-report table{margin:12px 0}.print-report .report-header{border-bottom:2px solid #222;padding-bottom:12px;margin-bottom:16px}.print-report .report-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.print-report .report-item{border:1px solid #ccc;padding:8px;border-radius:4px}.print-report .report-section{margin-top:18px;break-inside:avoid}.print-report .report-footer{margin-top:20px;font-size:11px;color:#555}}
+  </style>
+</head>
+<body class="public-mode">
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">BS</div><div><b>باشگاه طوفان سیاه</b><small>BLACK STORM CLUB</small></div></div>
+    <nav class="nav" id="nav">
+      <button class="active" data-page="dashboard"><span>▦</span> داشبورد</button>
+      <button data-page="members"><span>♙</span> ورزشکاران</button>
+      <button data-page="attendance"><span>✓</span> حضور و غیاب</button>
+      <button data-page="coaches"><span>♟</span> مربیان و شعب</button>
+      <button data-page="events"><span>★</span> مسابقات و اردوها</button>
+      <button data-page="partners"><span>⇄</span> باشگاه‌های همکار</button>
+      <button data-page="reports"><span>▤</span> گزارش‌ها</button>
+      <button data-page="payments"><span>￦</span> شهریه و پرداخت‌ها</button>
+      <button data-page="lookup"><span>▣</span> وضعیت با کد</button>
+    </nav>
+  </aside>
+  <main class="main">
+    <header class="top"><div><b>باشگاه طوفان سیاه</b> <small id="accessLabel">/ نمایش عمومی</small></div><div class="auth-actions"><button class="btn sm" id="authButton" onclick="openAuth()">ورود مدیر</button><button class="btn sm ghost" id="logoutButton" style="display:none" onclick="logoutManager()">خروج</button><button class="btn sm ghost admin-only" id="reset" style="display:none">↺ بازنشانی داده‌ها</button></div></header>
+    <div class="content">
+      <section class="page active" id="dashboard">
+        <div class="head"><div><h1>داشبورد مدیریتی</h1><p>نمای کلی عملکرد باشگاه طوفان سیاه</p></div><button class="btn gold" onclick="openModal('memberModal')">＋ ثبت ورزشکار جدید</button></div>
+        <div class="cards">
+          <div class="card"><div class="ico">♙</div><div class="metric" id="kTotal">0</div><div class="label">کل ورزشکاران ثبت‌شده</div></div>
+          <div class="card"><div class="ico">✓</div><div class="metric" id="kActive">0</div><div class="label">اعضای فعال</div></div>
+          <div class="card"><div class="ico">★</div><div class="metric" id="kMedals">0</div><div class="label">مدال‌های ثبت‌شده</div></div>
+          <div class="card"><div class="ico">◷</div><div class="metric" id="kSessions">0</div><div class="label">جلسات ثبت‌شده</div></div>
+        </div>
+        <div class="public-note" id="publicNote">نمایش عمومی فقط شامل اطلاعات پایه عضویت است. برای دسترسی مدیریتی، مدیر باشگاه باید وارد شود.</div>
+        <div class="print-report" id="printReport"></div>
+        <div class="panelgrid">
+          <div class="card panel"><h3>آخرین ورزشکاران ثبت‌شده</h3><input class="search" id="dashSearch" placeholder="جست‌وجوی نام یا کد عضویت…"><table><thead><tr><th>نام ورزشکار</th><th>کد عضویت</th><th>شعبه</th><th>وضعیت</th></tr></thead><tbody id="memberRows"></tbody></table></div>
+          <div class="card panel"><h3>دسترسی سریع</h3><div class="quick">
+            <button onclick="openModal('memberModal')"><b>＋ ورزشکار جدید</b><small>ایجاد پرونده عضویت</small></button>
+            <button onclick="go('attendance')"><b>✓ ثبت حضور</b><small>ثبت جلسه تمرینی</small></button>
+            <button onclick="go('events')"><b>★ ثبت مسابقه</b><small>نتایج و مدال‌ها</small></button>
+            <button onclick="go('partners')"><b>⇄ باشگاه همکار</b><small>ثبت همکاری جدید</small></button>
+          </div></div>
+        </div>
+      </section>
+      <section class="page" id="members">
+        <div class="head"><div><h1>مدیریت ورزشکاران</h1><p>جست‌وجو و نگهداری پرونده اعضای باشگاه</p></div><button class="btn gold" onclick="openModal('memberModal')">＋ افزودن ورزشکار</button></div>
+        <div class="card"><input class="search" id="memberSearch" placeholder="جست‌وجو بر اساس نام، کد یا مربی"><table><thead><tr><th>نام ورزشکار</th><th>کد عضویت</th><th>رشته</th><th>مربی</th><th>شعبه</th><th>وضعیت</th><th></th></tr></thead><tbody id="membersTable"></tbody></table><div class="empty" id="membersEmpty">هنوز ورزشکاری ثبت نشده است.</div></div>
+      </section>
+      <section class="page" id="attendance">
+        <div class="head"><div><h1>حضور و غیاب</h1><p>ثبت حضور جلسات باشگاه و فعالیت‌های خارج از باشگاه</p></div><button class="btn gold" onclick="openModal('attendanceModal')">＋ ثبت حضور</button></div>
+        <div class="card"><table><thead><tr><th>تاریخ</th><th>ورزشکار</th><th>کلاس / فعالیت</th><th>وضعیت</th><th></th></tr></thead><tbody id="attendanceTable"></tbody></table><div class="empty" id="attendanceEmpty">رکورد حضوری ثبت نشده است.</div></div>
+      </section>
+      <section class="page" id="coaches">
+        <div class="head"><div><h1>مربیان و شعب</h1><p>مدیریت مربیان، کلاس‌ها و ساختار چندشعبه‌ای</p></div><button class="btn gold" onclick="openModal('coachModal')">＋ افزودن مربی</button></div>
+        <div class="panelgrid"><div class="card panel"><h3>فهرست مربیان</h3><table><thead><tr><th>نام مربی</th><th>رشته</th><th>شعبه</th><th></th></tr></thead><tbody id="coachesTable"></tbody></table><div class="empty" id="coachesEmpty">مربی ثبت نشده است.</div></div><div class="card panel"><h3>شعب فعال</h3><table><thead><tr><th>نام شعبه</th><th>تعداد ورزشکار</th></tr></thead><tbody id="branchesTable"></tbody></table></div></div>
+      </section>
+      <section class="page" id="events">
+        <div class="head"><div><h1>مسابقات و اردوها</h1><p>ثبت رویدادها، نتایج و افتخارات</p></div><button class="btn gold" onclick="openModal('eventModal')">＋ ثبت رویداد</button></div>
+        <div class="card"><table><thead><tr><th>عنوان رویداد</th><th>تاریخ</th><th>میزبان / محل</th><th>نتیجه</th><th>مدال</th><th></th></tr></thead><tbody id="eventsTable"></tbody></table><div class="empty" id="eventsEmpty">رویدادی ثبت نشده است.</div></div>
+      </section>
+      <section class="page" id="partners">
+        <div class="head"><div><h1>باشگاه‌های همکار</h1><p>ثبت باشگاه‌های میزبان و همکاری‌ها</p></div><button class="btn gold" onclick="openModal('partnerModal')">＋ ثبت باشگاه همکار</button></div>
+        <div class="card"><table><thead><tr><th>نام باشگاه</th><th>شهر</th><th>نوع همکاری</th><th></th></tr></thead><tbody id="partnersTable"></tbody></table><div class="empty" id="partnersEmpty">باشگاه همکاری ثبت نشده است.</div></div>
+      </section>
+      <section class="page" id="reports">
+        <div class="head"><div><h1>گزارش‌های مدیریتی</h1><p>خلاصه عملکرد باشگاه و خروجی داده‌ها</p></div><button class="btn" onclick="exportCSV()">⇩ خروجی CSV ورزشکاران</button></div>
+        <div class="cards"><div class="card"><div class="label">تعداد ورزشکاران</div><div class="metric" id="rTotal">0</div></div><div class="card"><div class="label">میانگین سن</div><div class="metric" id="rAge">0</div></div><div class="card"><div class="label">تعداد مربیان</div><div class="metric" id="rCoaches">0</div></div><div class="card"><div class="label">تعداد رویدادها</div><div class="metric" id="rEvents">0</div></div></div>
+      </section>
+      <section class="page" id="payments">
+        <div class="head"><div><h1>شهریه و پرداخت‌ها</h1><p>ثبت ماه، مبلغ، روش پرداخت و شماره پیگیری</p></div><button class="btn gold" onclick="openModal('paymentModal')">＋ ثبت پرداخت شهریه</button></div>
+        <div class="card"><table><thead><tr><th>ورزشکار</th><th>ماه</th><th>مبلغ</th><th>روش پرداخت</th><th>شماره پیگیری</th><th>تاریخ پرداخت</th><th>وضعیت</th><th></th></tr></thead><tbody id="paymentsTable"></tbody></table><div class="empty" id="paymentsEmpty">پرداختی ثبت نشده است.</div></div>
+      </section>
+      <section class="page" id="lookup">
+        <div class="head"><div><h1>استعلام وضعیت دیجیتال</h1><p>کد QR یا کد متنی کارت را وارد کنید</p></div></div>
+        <div class="card lookup-box">
+          <div class="lookup-row"><input class="search" id="lookupCode" style="margin:0" placeholder="مثال: BS-A001"><button class="btn gold" onclick="lookupStatus()">بررسی وضعیت</button></div>
+          <div id="lookupResult"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="modal" id="memberModal"><div class="modal-box"><h3>ثبت یا تکمیل پرونده ورزشکار</h3><form id="memberForm"><input type="hidden" name="id"><div class="grid2"><label class="field">نام و نام خانوادگی<input name="name" required></label><label class="field">کد عضویت<input name="code" required></label><label class="field">رشته<input name="sport" required></label><label class="field">مربی<input name="coach"></label><label class="field">شعبه<input name="branch" required></label><label class="field">سن<input name="age" type="number" min="3"></label><label class="field">سطح آموزشی<select name="level"><option value="مبتدی">مبتدی</option><option value="نیمه‌حرفه‌ای">نیمه‌حرفه‌ای</option><option value="حرفه‌ای">حرفه‌ای</option><option value="فدراسیونی">فدراسیونی</option></select></label><label class="field">شهریه ماهانه (تومان)<input name="fee" type="number" min="0"></label></div><label class="field">وضعیت<select name="status"><option value="active">فعال</option><option value="inactive">غیرفعال</option></select></label><label class="field">دوره‌ها و آموزش‌های دیده‌شده<textarea name="training" placeholder="مثال: دفاع شخصی پایه؛ داوری؛ مبارزه مقدماتی"></textarea></label><label class="field">تشویقات<textarea name="praises" placeholder="توضیح دستاوردها و تشویقات"></textarea></label><label class="field">تخلفات و هشدارها<textarea name="violations" placeholder="توضیح موارد انضباطی"></textarea></label><label class="field">توضیحات عمومی<textarea name="notes" placeholder="توضیحات تکمیلی پرونده"></textarea></label><div class="row"><button class="btn gold" type="submit">ذخیره</button><button class="btn ghost" type="button" onclick="closeModals()">انصراف</button></div></form></div></div>
+<div class="modal" id="attendanceModal"><div class="modal-box"><h3>ثبت حضور</h3><form id="attendanceForm"><div class="grid2"><label class="field">ورزشکار<select name="member" id="attendanceMember" required></select></label><label class="field">تاریخ شمسی<input name="date" placeholder="مثال: 1405/10/03" required></label><label class="field">کلاس / فعالیت<input name="activity" required></label><label class="field">وضعیت<select name="status"><option value="present">حاضر</option><option value="absent">غایب</option></select></label></div><div class="row"><button class="btn gold" type="submit">ذخیره</button><button class="btn ghost" type="button" onclick="closeModals()">انصراف</button></div></form></div></div>
+<div class="modal" id="coachModal"><div class="modal-box"><h3>افزودن مربی</h3><form id="coachForm"><div class="grid2"><label class="field">نام مربی<input name="name" required></label><label class="field">کد مربی<input name="code" required></label><label class="field">رشته<input name="sport" required></label><label class="field">شعبه<input name="branch" required></label></div><label class="field">وضعیت<select name="status"><option value="active">فعال</option><option value="inactive">غیرفعال</option></select></label><div class="row"><button class="btn gold" type="submit">ذخیره</button><button class="btn ghost" type="button" onclick="closeModals()">انصراف</button></div></form></div></div>
+<div class="modal" id="eventModal"><div class="modal-box"><h3>ثبت رویداد</h3><form id="eventForm"><div class="grid2"><label class="field">عنوان رویداد<input name="title" required></label><label class="field">تاریخ شمسی<input name="date" placeholder="مثال: 1405/10/03" required></label><label class="field">میزبان / محل<input name="host" required></label><label class="field">نتیجه<input name="result"></label><label class="field">مدال<select name="medal"><option value="0">بدون مدال</option><option value="1">طلا</option><option value="2">نقره</option><option value="3">برنز</option></select></label></div><div class="row"><button class="btn gold" type="submit">ذخیره</button><button class="btn ghost" type="button" onclick="closeModals()">انصراف</button></div></form></div></div>
+<div class="modal" id="partnerModal"><div class="modal-box"><h3>ثبت باشگاه همکار</h3><form id="partnerForm"><div class="grid2"><label class="field">نام باشگاه<input name="name" required></label><label class="field">شهر<input name="city" required></label><label class="field">نوع همکاری<input name="type" required></label></div><div class="row"><button class="btn gold" type="submit">ذخیره</button><button class="btn ghost" type="button" onclick="closeModals()">انصراف</button></div></form></div></div>
+<div class="modal" id="paymentModal"><div class="modal-box"><h3>ثبت پرداخت شهریه</h3><form id="paymentForm"><div class="grid2"><label class="field">ورزشکار<select name="member" id="paymentMember" required></select></label><label class="field">ماه شمسی<input name="month" placeholder="مثال: 1405/10" required></label><label class="field">مبلغ (تومان)<input name="amount" type="number" min="0" required></label><label class="field">روش پرداخت<select name="method"><option value="آنلاین">آنلاین</option><option value="کارت به کارت">کارت به کارت</option><option value="نقدی">نقدی</option><option value="باقیمانده">باقیمانده</option></select></label><label class="field">شماره پیگیری / رسید<input name="tracking"></label><label class="field">تاریخ پرداخت شمسی<input name="date" placeholder="مثال: 1405/10/03"></label></div><label class="field">وضعیت پرداخت<select name="status"><option value="paid">پرداخت‌شده</option><option value="pending">در انتظار تأیید</option><option value="unpaid">پرداخت‌نشده</option></select></label><div class="row"><button class="btn gold" type="submit">ذخیره</button><button class="btn ghost" type="button" onclick="closeModals()">انصراف</button></div></form></div></div>
+<div class="modal" id="cardModal"><div class="modal-box"><h3>کارت دیجیتال و QR</h3><div class="id-card-wrap"><div class="id-card"><div class="id-card-main"><div><div class="id-card-brand">BLACK STORM CLUB</div><div style="margin-top:24px" class="id-card-name" id="cardName"></div><div class="id-card-role" id="cardRole"></div></div><div class="id-card-code" id="cardCode"></div></div><div class="id-card-qr" id="cardQr"></div></div></div><div class="print-actions"><button class="btn" onclick="window.print()">چاپ کارت</button><button class="btn ghost" onclick="closeModals()">بستن</button></div></div></div>
+<div class="modal" id="authModal"><div class="modal-box"><h3 id="authTitle">ورود مدیر</h3><form id="authForm"><label class="field">نام کاربری<input name="username" autocomplete="username" required minlength="3"></label><label class="field">رمز عبور<input name="password" type="password" autocomplete="current-password" required minlength="12"></label><div class="note" id="authHint"></div><div class="row" style="margin-top:14px"><button class="btn gold" id="authSubmit" type="submit">ورود</button><button class="btn ghost" type="button" onclick="closeModals()">انصراف</button></div></form></div></div>
+
+<script src="qrcode.js"></script>
+<script>
+const defaults={members:[],attendance:[],coaches:[],events:[],partners:[],payments:[]};
+let db={...defaults};
+let isAdmin=false;
+let needsSetup=false;
+let publicProfile=null;
+async function load(){
+  try{
+    const auth=await fetch('/api/auth/status',{cache:'no-store'}).then(r=>r.json());
+    needsSetup=auth.setupNeeded;
+    isAdmin=auth.authenticated;
+    setAccessMode();
+    if(isAdmin){
+      const response=await fetch('/api/data',{cache:'no-store'});
+      if(!response.ok)throw new Error('دریافت اطلاعات ناموفق بود');
+      db={...defaults,...await response.json()};
+    }else{
+      db={...defaults};
+    }
+  }catch(error){
+    isAdmin=false;
+    db={...defaults};
+    setAccessMode();
+    console.error(error);
+  }
+  render();
+  const initialCode=new URLSearchParams(location.search).get('code');
+  if(initialCode){go('lookup');document.getElementById('lookupCode').value=initialCode;lookupStatus()}
+}
+async function save(){
+  if(!isAdmin)throw new Error('ورود مدیر لازم است');
+  const response=await fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(db)});
+  if(!response.ok)throw new Error('ذخیره اطلاعات انجام نشد');
+}
+function setAccessMode(){
+  document.body.classList.toggle('admin-mode',isAdmin);
+  document.body.classList.toggle('public-mode',!isAdmin);
+  document.getElementById('accessLabel').textContent=isAdmin?'/ دسترسی مدیر':'/ نمایش عمومی';
+  document.getElementById('authButton').style.display=isAdmin?'none':'inline-block';
+  document.getElementById('logoutButton').style.display=isAdmin?'inline-block':'none';
+  document.getElementById('reset').style.display=isAdmin?'inline-block':'none';
+  if(!isAdmin)go('lookup');
+}
+function openAuth(){
+  document.getElementById('authTitle').textContent=needsSetup?'ساخت حساب مدیر':'ورود مدیر';
+  document.getElementById('authSubmit').textContent=needsSetup?'ساخت حساب و ورود':'ورود';
+  document.getElementById('authHint').textContent=needsSetup?'حساب مدیر اولیه را بسازید. رمز عبور باید دست‌کم ۱۲ نویسه داشته باشد.':'رمز عبور فقط نزد مدیر باشگاه بماند.';
+  document.getElementById('authForm').elements.password.value='';
+  document.getElementById('authForm').elements.password.minLength=needsSetup?12:1;
+  document.getElementById('authForm').elements.password.autocomplete=needsSetup?'new-password':'current-password';
+  openModal('authModal');
+}
+document.getElementById('authForm').onsubmit=async e=>{
+  e.preventDefault();
+  const form=e.currentTarget;
+  const endpoint=needsSetup?'/api/auth/setup':'/api/auth/login';
+  try{
+    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form).entries()))});
+    const result=await response.json();
+    if(!response.ok)throw new Error(result.error||'ورود انجام نشد');
+    closeModals();
+    form.reset();
+    await load();
+  }catch(error){alert(error.message)}
+};
+async function logoutManager(){
+  await fetch('/api/auth/logout',{method:'POST'});
+  isAdmin=false;
+  db={...defaults};
+  setAccessMode();
+  render();
+}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
+function go(page){if(!isAdmin&&page!=='lookup')page='lookup';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page))}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function openModal(id){refreshMemberSelect();document.getElementById(id).classList.add('open')}
+function closeModals(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'))}
+document.querySelectorAll('.modal').forEach(m=>m.onclick=e=>{if(e.target===m)closeModals()});
+function medalName(v){return ['بدون مدال','طلا','نقره','برنز'][Number(v)]||'بدون مدال'}
+function persianDate(value){
+  if(!value)return '-';
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(value)))return value;
+  const date=new Date(String(value)+'T12:00:00Z');
+  if(Number.isNaN(date.getTime()))return value;
+  return new Intl.DateTimeFormat('fa-IR-u-nu-latn',{calendar:'persian',year:'numeric',month:'2-digit',day:'2-digit',timeZone:'UTC'}).format(date).replace(/\u200f/g,'');
+}
+function refreshMemberSelect(){const options=db.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')||'<option value="">ابتدا ورزشکار اضافه کنید</option>';document.getElementById('attendanceMember').innerHTML=options;document.getElementById('paymentMember').innerHTML=options}
+function bindForm(id,collection){
+  document.getElementById(id).onsubmit=async e=>{
+    e.preventDefault();
+    const previous=JSON.parse(JSON.stringify(db));
+    const data=Object.fromEntries(new FormData(e.currentTarget).entries());
+    if(collection==='members'&&data.id){
+      const index=db.members.findIndex(x=>x.id===data.id);
+      if(index>=0){
+        db.members[index]={...db.members[index],...data};
+      }else{
+        db.members.push(data);
+      }
+    }else{
+      delete data.id;
+      data.id=uid();
+      db[collection].push(data);
+    }
+    try{await save()}catch(error){db=previous;render();alert(error.message);return}
+    e.currentTarget.reset();
+    closeModals();
+    render();
+  };
+}
+bindForm('memberForm','members');bindForm('attendanceForm','attendance');bindForm('coachForm','coaches');bindForm('eventForm','events');bindForm('partnerForm','partners');bindForm('paymentForm','payments');
+function render(){
+  const active=db.members.filter(m=>m.status==='active').length;
+  document.getElementById('kTotal').textContent=db.members.length;document.getElementById('kActive').textContent=active;
+  document.getElementById('kMedals').textContent=db.events.filter(e=>Number(e.medal)>0).length;document.getElementById('kSessions').textContent=db.attendance.length;
+  document.getElementById('memberRows').innerHTML=db.members.slice(-5).reverse().map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.code)}</td><td>${esc(m.branch)}</td><td><span class="status ${m.status==='inactive'?'off':''}">${m.status==='active'?'فعال':'غیرفعال'}</span></td></tr>`).join('');
+  document.getElementById('membersTable').innerHTML=db.members.filter(m=>memberMatches(m)).map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.code)}</td><td>${esc(m.sport)}</td><td>${esc(m.coach||'-')}</td><td>${esc(m.branch)}</td><td><span class="status ${m.status==='inactive'?'off':''}">${m.status==='active'?'فعال':'غیرفعال'}</span></td><td><button class="btn sm ghost" onclick="openCard('member','${m.id}')">کارت</button> <button class="btn sm ghost admin-only" onclick="printIndividualReport('${m.id}')">PDF پرونده</button> <button class="btn sm ghost admin-only" onclick="editMember('${m.id}')">ویرایش</button> <button class="btn sm danger admin-only" onclick="removeItem('members','${m.id}')">حذف</button></td></tr>`).join('');
+  document.getElementById('membersEmpty').style.display=db.members.length?'none':'block';
+  document.getElementById('attendanceTable').innerHTML=db.attendance.slice().reverse().map(a=>{const m=db.members.find(x=>x.id===a.member);return `<tr><td>${esc(persianDate(a.date))}</td><td>${esc(m?.name||'نامشخص')}</td><td>${esc(a.activity)}</td><td><span class="status ${a.status==='absent'?'off':''}">${a.status==='absent'?'غایب':'حاضر'}</span></td><td><button class="btn sm danger" onclick="removeItem('attendance','${a.id}')">حذف</button></td></tr>`}).join('');
+  document.getElementById('attendanceEmpty').style.display=db.attendance.length?'none':'block';
+  document.getElementById('coachesTable').innerHTML=db.coaches.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.sport)}</td><td>${esc(c.branch)}</td><td><button class="btn sm ghost" onclick="openCard('coach','${c.id}')">کارت</button> <button class="btn sm ghost admin-only" onclick="printCoachReport('${c.id}')">PDF پرونده</button> <button class="btn sm danger admin-only" onclick="removeItem('coaches','${c.id}')">حذف</button></td></tr>`).join('');
+  document.getElementById('coachesEmpty').style.display=db.coaches.length?'none':'block';
+  const branches=[...new Set(db.members.map(m=>m.branch).filter(Boolean))];document.getElementById('branchesTable').innerHTML=branches.map(b=>`<tr><td>${esc(b)}</td><td>${db.members.filter(m=>m.branch===b).length}</td></tr>`).join('');
+  document.getElementById('eventsTable').innerHTML=db.events.slice().reverse().map(e=>`<tr><td>${esc(e.title)}</td><td>${esc(persianDate(e.date))}</td><td>${esc(e.host)}</td><td>${esc(e.result||'-')}</td><td><span class="status warn">${medalName(e.medal)}</span></td><td><button class="btn sm danger" onclick="removeItem('events','${e.id}')">حذف</button></td></tr>`).join('');
+  document.getElementById('eventsEmpty').style.display=db.events.length?'none':'block';
+  document.getElementById('partnersTable').innerHTML=db.partners.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.city)}</td><td>${esc(p.type)}</td><td><button class="btn sm danger" onclick="removeItem('partners','${p.id}')">حذف</button></td></tr>`).join('');
+  document.getElementById('partnersEmpty').style.display=db.partners.length?'none':'block';
+  document.getElementById('paymentsTable').innerHTML=db.payments.slice().reverse().map(p=>{const m=db.members.find(x=>x.id===p.member);const statusText={paid:'پرداخت‌شده',pending:'در انتظار تأیید',unpaid:'پرداخت‌نشده'}[p.status]||p.status;const statusClass=p.status==='paid'?'':p.status==='unpaid'?'off':'warn';return `<tr><td>${esc(m?.name||'نامشخص')}</td><td>${esc(p.month)}</td><td>${Number(p.amount||0).toLocaleString('fa-IR')} تومان</td><td>${esc(p.method)}</td><td>${esc(p.tracking||'-')}</td><td>${esc(persianDate(p.date))}</td><td><span class="status ${statusClass}">${statusText}</span></td><td><button class="btn sm danger" onclick="removeItem('payments','${p.id}')">حذف</button></td></tr>`}).join('');
+  document.getElementById('paymentsEmpty').style.display=db.payments.length?'none':'block';
+  document.getElementById('rTotal').textContent=db.members.length;const ages=db.members.map(m=>Number(m.age)).filter(n=>n>0);document.getElementById('rAge').textContent=ages.length?(ages.reduce((a,b)=>a+b,0)/ages.length).toFixed(1):0;document.getElementById('rCoaches').textContent=db.coaches.length;document.getElementById('rEvents').textContent=db.events.length;
+  refreshMemberSelect();
+}
+function memberMatches(m){const q=(document.getElementById('memberSearch')?.value||document.getElementById('dashSearch')?.value||'').trim().toLowerCase();if(!q)return true;return [m.name,m.code,m.coach,m.sport,m.branch].some(v=>String(v||'').toLowerCase().includes(q))}
+function editMember(id){
+  if(!isAdmin)return;
+  const m=db.members.find(x=>x.id===id);
+  if(!m)return;
+  const form=document.getElementById('memberForm');
+  form.reset();
+  for(const name of ['id','name','code','sport','coach','branch','age','level','fee','status','training','praises','violations','notes']){
+    const field=form.elements[name];
+    if(field)field.value=m[name]??(name==='status'?'active':'');
+  }
+  openModal('memberModal');
+}
+document.getElementById('memberSearch').oninput=render;document.getElementById('dashSearch').oninput=render;
+async function removeItem(collection,id){if(!isAdmin)return;if(confirm('این رکورد حذف شود؟')){const previous=db[collection];db[collection]=previous.filter(x=>x.id!==id);try{await save();render()}catch(error){db[collection]=previous;alert(error.message)}}}
+document.getElementById('reset').onclick=async()=>{if(!isAdmin||!confirm('همه اطلاعات حذف شود؟'))return;const previous=db;db={...defaults};try{await save();render()}catch(error){db=previous;alert(error.message)}};
+function exportCSV(){const rows=[['نام','کد','رشته','مربی','شعبه','سن','سطح','شهریه ماهانه','وضعیت','آموزش‌ها','تشویقات','تخلفات','توضیحات'],...db.members.map(m=>[m.name,m.code,m.sport,m.coach,m.branch,m.age,m.level,m.fee,m.status,m.training,m.praises,m.violations,m.notes])];const csv=rows.map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='black-storm-athletes.csv';a.click();URL.revokeObjectURL(a.href)}
+function printIndividualReport(id){
+  if(!isAdmin)return;
+  const member=db.members.find(m=>m.id===id);
+  if(!member)return;
+  const records=db.attendance.filter(a=>a.member===id);
+  const payments=db.payments.filter(p=>p.member===id);
+  const rows=(items,columns,renderRow)=>`<table><thead><tr>${columns.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${items.map(renderRow).join('')||`<tr><td colspan="${columns.length}">موردی ثبت نشده است.</td></tr>`}</tbody></table>`;
+  const info=(label,value)=>`<div class="report-item"><b>${label}:</b> ${esc(value||'-')}</div>`;
+  document.getElementById('printReport').innerHTML=`
+    <div class="report-header"><h1>گزارش پرونده ورزشکار</h1><div>باشگاه طوفان سیاه • تاریخ تهیه: ${esc(persianDate(new Date().toISOString().slice(0,10)))}</div></div>
+    <div class="report-grid">${info('نام و نام خانوادگی',member.name)}${info('کد عضویت',member.code)}${info('رشته',member.sport)}${info('مربی',member.coach)}${info('شعبه',member.branch)}${info('سن',member.age)}${info('سطح',member.level)}${info('وضعیت',member.status==='active'?'فعال':'غیرفعال')}${info('شهریه ماهانه',`${Number(member.fee||0).toLocaleString('fa-IR')} تومان`)}</div>
+    <section class="report-section"><h2>پرداخت‌های شهریه</h2>${rows(payments,['ماه شمسی','مبلغ','روش','شماره پیگیری','تاریخ','وضعیت'],p=>`<tr><td>${esc(p.month)}</td><td>${Number(p.amount||0).toLocaleString('fa-IR')} تومان</td><td>${esc(p.method)}</td><td>${esc(p.tracking||'-')}</td><td>${esc(persianDate(p.date))}</td><td>${esc(({paid:'پرداخت‌شده',pending:'در انتظار تأیید',unpaid:'پرداخت‌نشده'})[p.status]||p.status)}</td></tr>`)}</section>
+    <section class="report-section"><h2>سوابق حضور و غیاب</h2>${rows(records,['تاریخ شمسی','فعالیت','وضعیت'],a=>`<tr><td>${esc(persianDate(a.date))}</td><td>${esc(a.activity)}</td><td>${a.status==='present'?'حاضر':'غایب'}</td></tr>`)}</section>
+    <section class="report-section"><h2>آموزش‌ها و توضیحات پرونده</h2><p><b>آموزش‌های دیده‌شده:</b> ${esc(member.training||'ثبت نشده')}</p><p><b>تشویقات:</b> ${esc(member.praises||'ثبت نشده')}</p><p><b>تخلفات / هشدارها:</b> ${esc(member.violations||'ثبت نشده')}</p><p><b>توضیحات:</b> ${esc(member.notes||'ثبت نشده')}</p></section>
+    <div class="report-footer">این گزارش از سامانه مدیریت باشگاه طوفان سیاه تهیه شده است.</div>`;
+  printReportDocument();
+}
+function printCoachReport(id){
+  if(!isAdmin)return;
+  const coach=db.coaches.find(c=>c.id===id);
+  if(!coach)return;
+  const athletes=db.members.filter(m=>m.coach===coach.name);
+  const table=athletes.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.code)}</td><td>${esc(m.sport)}</td><td>${esc(m.status==='active'?'فعال':'غیرفعال')}</td></tr>`).join('')||'<tr><td colspan="4">شاگردی ثبت نشده است.</td></tr>';
+  document.getElementById('printReport').innerHTML=`<div class="report-header"><h1>گزارش پرونده مربی</h1><div>باشگاه طوفان سیاه • تاریخ تهیه: ${esc(persianDate(new Date().toISOString().slice(0,10)))}</div></div><div class="report-grid"><div class="report-item"><b>نام مربی:</b> ${esc(coach.name)}</div><div class="report-item"><b>کد مربی:</b> ${esc(coach.code)}</div><div class="report-item"><b>رشته:</b> ${esc(coach.sport)}</div><div class="report-item"><b>شعبه:</b> ${esc(coach.branch)}</div><div class="report-item"><b>وضعیت:</b> ${coach.status==='active'?'فعال':'غیرفعال'}</div><div class="report-item"><b>تعداد شاگردان:</b> ${athletes.length}</div></div><section class="report-section"><h2>فهرست شاگردان</h2><table><thead><tr><th>نام</th><th>کد</th><th>رشته</th><th>وضعیت</th></tr></thead><tbody>${table}</tbody></table></section><div class="report-footer">این گزارش از سامانه مدیریت باشگاه طوفان سیاه تهیه شده است.</div>`;
+  printReportDocument();
+}
+function printPublicReport(){
+  if(!publicProfile)return;
+  const person=publicProfile;
+  const records=person.attendance||[];
+  const payments=person.payments||[];
+  const info=(label,value)=>`<div class="report-item"><b>${label}:</b> ${esc(value||'-')}</div>`;
+  const table=(items,columns,renderRow)=>`<table><thead><tr>${columns.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${items.map(renderRow).join('')||`<tr><td colspan="${columns.length}">موردی ثبت نشده است.</td></tr>`}</tbody></table>`;
+  document.getElementById('printReport').innerHTML=`<div class="report-header"><h1>گزارش شناسنامه کاری</h1><div>باشگاه طوفان سیاه • تاریخ تهیه: ${esc(persianDate(new Date().toISOString().slice(0,10)))}</div></div><div class="report-grid">${info('نام',person.name)}${info('نوع پرونده',person.type)}${info('کد',person.code)}${info('وضعیت',person.status==='active'?'فعال':'غیرفعال')}${info('رشته',person.sport)}${info('شعبه',person.branch)}${info('مربی',person.coach)}${info('سطح',person.level)}${info('سن',person.age)}</div>${person.type==='ورزشکار'?`<section class="report-section"><h2>پرداخت‌های شهریه</h2>${table(payments,['ماه','مبلغ','تاریخ','وضعیت'],p=>`<tr><td>${esc(p.month)}</td><td>${Number(p.amount||0).toLocaleString('fa-IR')} تومان</td><td>${esc(persianDate(p.date))}</td><td>${esc(({paid:'پرداخت‌شده',pending:'در انتظار تأیید',unpaid:'پرداخت‌نشده'})[p.status]||p.status)}</td></tr>`)}</section><section class="report-section"><h2>سوابق حضور</h2>${table(records,['تاریخ','فعالیت','وضعیت'],a=>`<tr><td>${esc(persianDate(a.date))}</td><td>${esc(a.activity)}</td><td>${a.status==='present'?'حاضر':'غایب'}</td></tr>`)}</section><section class="report-section"><h2>آموزش‌ها و توضیحات</h2><p><b>آموزش‌ها:</b> ${esc(person.training||'ثبت نشده')}</p><p><b>تشویقات:</b> ${esc(person.praises||'ثبت نشده')}</p><p><b>تخلفات / هشدارها:</b> ${esc(person.violations||'ثبت نشده')}</p><p><b>توضیحات:</b> ${esc(person.notes||'ثبت نشده')}</p></section>`:`<section class="report-section"><h2>شاگردان</h2>${table(person.athletes||[],['نام','کد','رشته','شعبه','وضعیت'],a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.code)}</td><td>${esc(a.sport)}</td><td>${esc(a.branch)}</td><td>${a.status==='active'?'فعال':'غیرفعال'}</td></tr>`)}</section>`}<div class="report-footer">این گزارش از سامانه مدیریت باشگاه طوفان سیاه تهیه شده است.</div>`;
+  printReportDocument();
+}
+function printReportDocument(){
+  const report=document.getElementById('printReport');
+  const printWindow=window.open('','_blank');
+  if(!printWindow){
+    report.style.display='block';
+    window.addEventListener('afterprint',()=>{report.style.display='none'},{once:true});
+    window.print();
+    return;
+  }
+  const styles=`@page{size:A4;margin:16mm}body{font-family:Tahoma,Arial,sans-serif;direction:rtl;color:#211d20;font-size:12px}h1{font-size:22px}h2{font-size:16px;margin:18px 0 8px}.report-header{border-bottom:2px solid #222;padding-bottom:12px;margin-bottom:16px}.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.report-item{border:1px solid #ccc;padding:8px;border-radius:4px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{text-align:right;border:1px solid #ccc;padding:8px}th{background:#eee}.report-section{margin-top:16px;break-inside:avoid}.report-footer{margin-top:20px;font-size:11px;color:#555}`;
+  printWindow.document.open();
+  printWindow.document.write(`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>گزارش باشگاه طوفان سیاه</title><style>${styles}</style></head><body>${report.innerHTML}</body></html>`);
+  printWindow.document.close();
+  printWindow.onload=()=>{printWindow.focus();printWindow.print()};
+  printWindow.onafterprint=()=>printWindow.close();
+}
+
+function openCard(type,id){
+  const person=type==='coach'?db.coaches.find(x=>x.id===id):db.members.find(x=>x.id===id);
+  if(!person)return;
+  const code=esc(person.code||'');
+  document.getElementById('cardName').textContent=person.name;
+  document.getElementById('cardRole').textContent=type==='coach'?`مربی • ${person.sport||''}`:`ورزشکار • ${person.sport||''}`;
+  document.getElementById('cardCode').textContent=code;
+  const qr=document.getElementById('cardQr');
+  qr.innerHTML='';
+  const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('code',code);
+  if(window.qrcode){
+    const codeGenerator=qrcode(0,'M');
+    codeGenerator.addData(url.toString());
+    codeGenerator.make();
+    qr.innerHTML=codeGenerator.createImgTag(4,4,`QR برای ${code}`);
+  }else{
+    qr.innerHTML='<div class="empty">بارگذاری QR ناموفق بود</div>';
+  }
+  openModal('cardModal');
+}
+
+async function lookupStatus(){
+  const code=document.getElementById('lookupCode').value.trim();
+  if(!code){document.getElementById('lookupResult').innerHTML='<div class="empty">کد را وارد کنید.</div>';return}
+  const result=document.getElementById('lookupResult');
+  if(!isAdmin){
+    try{
+      const response=await fetch(`/api/public/${encodeURIComponent(code)}`,{cache:'no-store'});
+      const profile=await response.json();
+      if(!response.ok)throw new Error('کدی با این مشخصات پیدا نشد.');
+      publicProfile=profile;
+      result.innerHTML=renderPublicProfile(profile);
+    }catch(error){result.innerHTML=`<div class="empty">${esc(error.message||'استعلام انجام نشد.')}</div>`}
+    return;
+  }
+  function renderPublicProfile(profile){
+    const status=profile.status==='active'?'وضعیت فعال':'وضعیت غیرفعال';
+    if(profile.type==='مربی'){
+      const athletes=profile.athletes||[];
+      return `<div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn sm" onclick="printPublicReport()">چاپ / ذخیره PDF</button></div><div class="profile-head"><div><div class="profile-name">${esc(profile.name)}</div><div class="profile-meta">مربی • کد ${esc(profile.code)}</div></div><span class="status ${profile.status==='inactive'?'off':''}">${status}</span></div><div class="profile-grid"><div class="card"><div class="label">رشته</div><div class="metric" style="font-size:18px">${esc(profile.sport||'-')}</div></div><div class="card"><div class="label">شعبه</div><div class="metric" style="font-size:18px">${esc(profile.branch||'-')}</div></div><div class="card"><div class="label">تعداد شاگردان</div><div class="metric">${athletes.length}</div></div></div><h3>فهرست شاگردان</h3><table><thead><tr><th>نام شاگرد</th><th>کد</th><th>رشته</th><th>شعبه</th><th>وضعیت</th></tr></thead><tbody>${athletes.map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.code)}</td><td>${esc(a.sport)}</td><td>${esc(a.branch)}</td><td>${a.status==='active'?'فعال':'غیرفعال'}</td></tr>`).join('')||'<tr><td colspan="5">شاگردی ثبت نشده است.</td></tr>'}</tbody></table>`;
+    }
+    const attendance=profile.attendance||[];
+    const payments=profile.payments||[];
+    const paid=payments.filter(p=>p.status==='paid').length;
+    const trainings=String(profile.training||'').split(/[،,\n]+/).map(x=>x.trim()).filter(Boolean);
+    return `<div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn sm" onclick="printPublicReport()">چاپ / ذخیره PDF</button></div><div class="profile-head"><div><div class="profile-name">${esc(profile.name)}</div><div class="profile-meta">ورزشکار • کد ${esc(profile.code)}</div></div><span class="status ${profile.status==='inactive'?'off':''}">${status}</span></div>
+      <div class="profile-grid"><div class="card"><div class="label">رشته</div><div class="metric" style="font-size:18px">${esc(profile.sport||'-')}</div></div><div class="card"><div class="label">مربی</div><div class="metric" style="font-size:18px">${esc(profile.coach||'-')}</div></div><div class="card"><div class="label">شعبه</div><div class="metric" style="font-size:18px">${esc(profile.branch||'-')}</div></div><div class="card"><div class="label">سن</div><div class="metric" style="font-size:18px">${esc(profile.age||'-')}</div></div><div class="card"><div class="label">سطح آموزشی</div><div class="metric" style="font-size:18px">${esc(profile.level||'ثبت نشده')}</div></div><div class="card"><div class="label">شهریه ماهانه</div><div class="metric" style="font-size:18px">${Number(profile.fee||0).toLocaleString('fa-IR')} تومان</div></div><div class="card"><div class="label">حضورها</div><div class="metric">${attendance.filter(a=>a.status==='present').length} / ${attendance.length}</div></div><div class="card"><div class="label">ماه‌های پرداخت‌شده</div><div class="metric">${paid} / ${payments.length}</div></div></div>
+      <h3>سوابق پرداخت</h3><table><thead><tr><th>ماه</th><th>مبلغ</th><th>تاریخ</th><th>وضعیت</th></tr></thead><tbody>${payments.slice().reverse().map(p=>`<tr><td>${esc(p.month)}</td><td>${Number(p.amount||0).toLocaleString('fa-IR')} تومان</td><td>${esc(persianDate(p.date))}</td><td>${esc(({paid:'پرداخت‌شده',pending:'در انتظار تأیید',unpaid:'پرداخت‌نشده'})[p.status]||p.status)}</td></tr>`).join('')||'<tr><td colspan="4">پرداختی ثبت نشده است.</td></tr>'}</tbody></table>
+      <h3 style="margin-top:18px">آموزش‌ها</h3><div class="tag-list">${trainings.map(t=>`<span class="tag good">${esc(t)}</span>`).join('')||'<span class="tag">آموزشی ثبت نشده است</span>'}</div>
+      ${profile.praises?`<div class="info-box" style="margin-top:14px"><b>تشویقات:</b><br>${esc(profile.praises)}</div>`:''}${profile.violations?`<div class="info-box"><b>تخلفات / هشدارها:</b><br>${esc(profile.violations)}</div>`:''}${profile.notes?`<div class="info-box"><b>توضیحات:</b><br>${esc(profile.notes)}</div>`:''}
+      <h3 style="margin-top:18px">سوابق حضور و غیاب</h3><table><thead><tr><th>تاریخ شمسی</th><th>فعالیت</th><th>وضعیت</th></tr></thead><tbody>${attendance.slice().reverse().map(a=>`<tr><td>${esc(persianDate(a.date))}</td><td>${esc(a.activity)}</td><td>${a.status==='present'?'حاضر':'غایب'}</td></tr>`).join('')||'<tr><td colspan="3">سابقه‌ای ثبت نشده است.</td></tr>'}</tbody></table>`;
+  }
+  const member=db.members.find(m=>String(m.code||'').toLowerCase()===code.toLowerCase());
+  const coach=db.coaches.find(c=>String(c.code||'').toLowerCase()===code.toLowerCase());
+  if(!member&&!coach){result.innerHTML='<div class="empty">هیچ فردی با این کد پیدا نشد.</div>';return}
+  if(member){
+    const records=db.attendance.filter(a=>a.member===member.id);
+    const present=records.filter(a=>a.status==='present').length;
+    const payments=db.payments.filter(p=>p.member===member.id).slice().reverse();
+    const paidCount=payments.filter(p=>p.status==='paid').length;
+    const trainingItems=String(member.training||'').split(/[،,\n]+/).map(s=>s.trim()).filter(Boolean);
+    result.innerHTML=`<div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn sm admin-only" onclick="printIndividualReport('${member.id}')">چاپ / ذخیره گزارش PDF</button></div><div class="profile-head"><div><div class="profile-name">${esc(member.name)}</div><div class="profile-meta">ورزشکار • کد ${esc(member.code)}</div></div><span class="status ${member.status==='inactive'?'off':''}">${member.status==='active'?'وضعیت فعال':'وضعیت غیرفعال'}</span></div>
+      <div class="profile-grid"><div class="card"><div class="label">رشته</div><div class="metric" style="font-size:18px">${esc(member.sport||'-')}</div></div><div class="card"><div class="label">شعبه</div><div class="metric" style="font-size:18px">${esc(member.branch||'-')}</div></div><div class="card"><div class="label">سطح آموزشی</div><div class="metric" style="font-size:18px">${esc(member.level||'ثبت نشده')}</div></div><div class="card"><div class="label">حضور ثبت‌شده</div><div class="metric">${present} / ${records.length}</div></div><div class="card"><div class="label">شهریه ماهانه</div><div class="metric" style="font-size:18px">${Number(member.fee||0).toLocaleString('fa-IR')} تومان</div></div><div class="card"><div class="label">ماه‌های پرداخت‌شده</div><div class="metric">${paidCount} / ${payments.length}</div></div></div>
+      <h3>وضعیت پرداخت‌ها</h3><table><thead><tr><th>ماه شمسی</th><th>مبلغ</th><th>شماره پیگیری</th><th>تاریخ پرداخت</th><th>وضعیت</th></tr></thead><tbody>${payments.map(p=>{const st={paid:'پرداخت‌شده',pending:'در انتظار تأیید',unpaid:'پرداخت‌نشده'}[p.status]||p.status;return `<tr><td>${esc(p.month)}</td><td>${Number(p.amount||0).toLocaleString('fa-IR')} تومان</td><td>${esc(p.tracking||'-')}</td><td>${esc(persianDate(p.date))}</td><td><span class="status ${p.status==='paid'?'':p.status==='unpaid'?'off':'warn'}">${st}</span></td></tr>`}).join('')||'<tr><td colspan="5">پرداختی ثبت نشده است.</td></tr>'}</tbody></table>
+      <h3 style="margin-top:18px">آموزش‌ها و سطح</h3><div class="tag-list">${trainingItems.map(t=>`<span class="tag good">${esc(t)}</span>`).join('')||'<span class="tag">آموزشی ثبت نشده است</span>'}</div>
+      ${member.praises?`<div class="info-box" style="margin-top:14px"><b>تشویقات:</b><br>${esc(member.praises)}</div>`:''}${member.violations?`<div class="info-box"><b>تخلفات / هشدارها:</b><br>${esc(member.violations)}</div>`:''}${member.notes?`<div class="info-box"><b>توضیحات:</b><br>${esc(member.notes)}</div>`:''}
+      <h3 style="margin-top:18px">سوابق حضور</h3><table><thead><tr><th>تاریخ شمسی</th><th>فعالیت</th><th>وضعیت حضور</th></tr></thead><tbody>${records.slice().reverse().map(a=>`<tr><td>${esc(persianDate(a.date))}</td><td>${esc(a.activity)}</td><td>${a.status==='present'?'حاضر':'غایب'}</td></tr>`).join('')||'<tr><td colspan="3">رکورد حضوری ندارد.</td></tr>'}</tbody></table>`;
+  }else{
+    const athletes=db.members.filter(m=>m.coach===coach.name);
+    result.innerHTML=`<div class="profile-head" style="margin-top:18px"><div><div class="profile-name">${esc(coach.name)}</div><div class="profile-meta">مربی • کد ${esc(coach.code)}</div></div><span class="status ${coach.status==='inactive'?'off':''}">${coach.status==='active'?'وضعیت فعال':'وضعیت غیرفعال'}</span></div><div class="profile-grid"><div class="card"><div class="label">رشته</div><div class="metric" style="font-size:18px">${esc(coach.sport||'-')}</div></div><div class="card"><div class="label">شعبه</div><div class="metric" style="font-size:18px">${esc(coach.branch||'-')}</div></div><div class="card"><div class="label">تعداد شاگردان</div><div class="metric">${athletes.length}</div></div></div><table><thead><tr><th>نام شاگرد</th><th>کد</th><th>وضعیت</th></tr></thead><tbody>${athletes.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.code)}</td><td>${m.status==='active'?'فعال':'غیرفعال'}</td></tr>`).join('')||'<tr><td colspan="3">شاگردی ثبت نشده است.</td></tr>'}</tbody></table>`;
+  }
+}
+
+load();
+</script>
+</body>
+</html>
